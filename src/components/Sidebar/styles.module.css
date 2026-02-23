@@ -1,0 +1,7 @@
+.sidebar {
+    padding: 0.5rem;
+}
+
+.sidebar :is(fieldset, input) {
+    margin-bottom: 5px;
+}

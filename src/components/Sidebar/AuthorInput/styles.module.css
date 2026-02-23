@@ -1,0 +1,22 @@
+.input {
+    background-size: 1rem 1rem;
+    background-position: center left 0.5rem;
+}
+
+.authorImg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.suggestedAuthors {
+    position: relative;
+    user-select: none;
+    cursor: pointer;
+}
+
+.suggestedAuthors > div {
+    position: absolute;
+    z-index: 1000;
+    width: 100%;
+    background-color: var(--pico-background-color);
+}

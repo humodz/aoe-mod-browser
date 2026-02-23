@@ -1,0 +1,11 @@
+main {
+  overflow-y: scroll;
+}
+
+aside {
+  overflow-y: auto;
+}
+
+fieldset > details.dropdown {
+  margin-top: calc(var(--pico-spacing) * .25);
+}

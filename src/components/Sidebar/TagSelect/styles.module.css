@@ -1,0 +1,5 @@
+.dropdown {
+  user-select: none;
+  max-height: 15rem;
+  overflow-y: auto;
+}
