@@ -19,6 +19,10 @@ import ror from './mod-tags/ror.svg'
 import official from './mod-tags/official.svg'
 import event from './mod-tags/event.svg'
 
+import subscribersIcon from './subscribers.svg'
+
+export { subscribersIcon }
+
 export const tagIcons: Record<string, string> = {
     'Artificial Intelligence': ai,
     'Campaign': campaign,

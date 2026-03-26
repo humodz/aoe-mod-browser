@@ -40,7 +40,6 @@ export function AuthorInput() {
       const searchTerm = authorInputRef.current.value.toLowerCase()
       const suggestions = authors.filter(it => it.name.toLowerCase().includes(searchTerm)).slice(0, 10)
       setSuggestedAuthors(suggestions)
-
     })
   }
 

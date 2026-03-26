@@ -8,6 +8,7 @@ import { ellipsis, formatBytes, formatDate } from '../../utils/utils'
 import { useAtomValue, useSetAtom } from 'jotai'
 import { filtersAtom } from '../../state/filters'
 import { modAuthorsAtom } from '../../state/mods'
+import { subscribersIcon } from '../../assets'
 
 interface ModSummaryProps {
   mod: ModInfo
@@ -49,8 +50,8 @@ export function ModSummary(props: ModSummaryProps) {
           {props.mod.modTags.map(tag => (<TagIcon key={tag} tag={tag} />))}
         </div>
         <div>
-          {props.mod.downloads} subs &nbsp;
-        updated at {formatDate(props.mod.lastUpdate)} &nbsp;
+          <img src={subscribersIcon} style={{ width: '1rem', height: '1rem' }}/> {props.mod.downloads} &nbsp;
+          {formatDate(props.mod.lastUpdate)} &nbsp;
           {formatBytes(props.mod.modFileSize)}
         </div>
         <Description description={description}/>
