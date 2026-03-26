@@ -14,6 +14,7 @@ import { SimpleInput } from './SimpleInput'
 import styles from './styles.module.css'
 import { TagSelect } from './TagSelect'
 import { SortMode } from '../../filter'
+import { GameSelect } from '../GameSelect'
 
 export function Sidebar() {
   const resetFilters = useSetAtom(resetFiltersAtom)
@@ -22,6 +23,7 @@ export function Sidebar() {
   return (
     <aside className={styles.sidebar}>
       Age Mods
+      <GameSelect />
       <hr />
       <form>
         <fieldset>

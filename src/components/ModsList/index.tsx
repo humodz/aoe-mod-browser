@@ -1,9 +1,10 @@
 import { useAtomValue } from 'jotai'
 import { ModSummary } from '../ModSummary'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { filteredModsAtom } from '../../state/results'
 
 export function ModsList() {
+  const mainRef = useRef<HTMLElement>(null)
   const pageSize = 100
 
   const [count, setCount] = useState(pageSize)
@@ -12,6 +13,10 @@ export function ModsList() {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setCount(pageSize)
+
+    if (mainRef.current) {
+      mainRef.current.scrollTop = 0
+    }
   }, [filteredMods])
 
   const page = filteredMods.slice(0, count)
@@ -27,7 +32,11 @@ export function ModsList() {
       </button>
   )
 
-  return <main>
+
+  return <main ref={mainRef}>
+    <div style={{ display: 'flex', alignItems: 'middle', justifyContent: 'center'}}>
+      {filteredMods.length === 0 ? '' : `Found ${filteredMods.length} mods`}
+    </div>
     {page.map((mod) => <ModSummary key={mod.modId} mod={mod} />)}
     <div style={{ display: 'flex', alignItems: 'middle', justifyContent: 'center'}}>
       {

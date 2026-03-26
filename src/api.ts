@@ -34,7 +34,9 @@ export interface Author {
 }
 
 export function getModsUrl(game: string) {
-  return `mods/${game}/reduced.json`
+  console.log('!!! get', game);
+  // return `mods/${game}.json`
+  return `https://humodz.github.io/aoe-mods/mods/${game}.json`
 }
 
 export function computeAuthorId(mod: ModInfo) {
@@ -61,7 +63,7 @@ export async function fetchQuery<T>(input: RequestInfo | URL, init?: RequestInit
   const contentType = res.headers.get('Content-Type');
   const jsonType = 'application/json';
 
-  if (contentType !== jsonType) {
+  if (!contentType?.startsWith(jsonType)) {
     throw new Error(`Expected ${jsonType} but got ${contentType} from ${res.url}`)
   }
 

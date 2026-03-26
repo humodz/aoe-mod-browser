@@ -10,8 +10,10 @@ import {
 } from '../api'
 import { unique } from '../utils/utils'
 import { sort } from 'fast-sort'
+import { searchParamAtom } from './location'
 
-export const gameAtom = atom<string>('aoe2')
+
+export const gameAtom = searchParamAtom('game', 'aoe2de')
 
 export const modsQueryAtom = atomWithQuery((get) => ({
   queryKey: ['mods', get(gameAtom)],
